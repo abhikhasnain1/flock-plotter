@@ -80,6 +80,6 @@ The interaction rules and comparison metrics are based on:
 - [JSZip](https://stuk.github.io/jszip/) (MIT or GPLv3)
 - Fonts: Inter, Syne and JetBrains Mono (SIL Open Font License 1.1)
 
-## Author
+## License
 
-Abhik Hasnain
+[MIT](LICENSE) © Abhik Hasnain
