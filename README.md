@@ -1,122 +1,85 @@
-<p align="center">
-  <img src="docs/media/hero.gif" width="100%" alt="Flock Plotter logo reveal: a flock of starlings draws the logo in cobalt ink">
-</p>
+# Flock Plotter
 
-<h3 align="center">Procedural bird flocks for pen plotters.</h3>
+![Flock Plotter logo animation](docs/media/hero.gif)
 
-<p align="center">
-  <a href="https://abhikhasnain1.github.io/flock-plotter/"><b>Open Flock Plotter</b></a>
-  &nbsp;·&nbsp;
-  <a href="docs/WIKI.md"><b>Read the wiki</b></a>
-  &nbsp;·&nbsp;
-  <a href="#running-it"><b>Run it offline</b></a>
-</p>
+Flock Plotter is a browser app that simulates 3D bird flocks and exports the animation frames as vector line drawings for pen plotters.
 
-<br>
+The simulation builds on the boids flocking algorithm. For an introduction to boids, see Sebastian Lague's [Coding Adventure: Boids](https://www.youtube.com/watch?v=bqtqltqcQhw).
 
-Draw a flight path. A flock of real 3D bird models flies it. Frame the moments you like, and export every frame as clean pen lines, ready for an AxiDraw, an iDraw or any G-code plotter.
+**Live version:** [abhikhasnain1.github.io/flock-plotter](https://abhikhasnain1.github.io/flock-plotter/)
 
-Everything runs in the browser, in a single file, with nothing to install.
+![Drawing a flight path and the flock flying it](docs/media/draw.gif)
 
-<br>
+## Features
 
-## Draw where it flies
+- **Flight paths.** Draw a route in top view and set the flock's altitude along it.
+- **Flocking models.** Presets for starlings, swallows, crows, pigeons and geese, with adjustable cohesion, alignment and separation. Each species uses an interaction rule from field studies (see [References](#references)). A metrics panel compares the simulated flock with published measurements of starling flocks.
+- **Bird models.** Eight species (starling, goose, swallow, gull, falcon, crow, pigeon, lapwing), built as 3D meshes with flapping wings and rendered as pen lines with hidden lines removed.
+- **Behaviours.** Predator attacks, word and shape formation, wind, gusts, thermals, and take-off from or landing on roosts.
+- **Scene.** Optional terrain, trees, houses and sun direction.
+- **Camera.** Orbit and zoom, auto-framing, following a single bird, slow motion, and a birds-only view.
+- **Ink and paper.** Pen colours by depth, accent birds, and a paper preview.
+- **Frames and sheets.** Select frames and lay them out on a sheet, with plot preview.
+- **Export.** SVG, G-code, HPGL and PNG. Frames can be saved to a folder or a ZIP file. Numbered editions use a new seed per sheet.
+- **Plotting.** Chrome and Edge can send G-code directly to a USB plotter.
+- **Help.** A built-in wiki (F1). The same guide is in [docs/WIKI.md](docs/WIKI.md).
 
-Sketch the route from above, then shape how high the flock flies along it. The flock takes off and follows.
+## Screenshots
 
-<p align="center"><img src="docs/media/draw.gif" width="100%" alt="Drawing a flight path, shaping its altitude, and the flock flying it"></p>
+| Predator attack | Shape formation |
+|---|---|
+| ![A falcon diving into the flock, which splits around it](docs/media/falcon.gif) | ![The flock forming the word FLOCK](docs/media/word.gif) |
 
-## Real flocking
+**Comparison with field data.** The simulated flock is measured against published values for wild starling flocks.
 
-Start from a preset, then tune the rules while the flock is in the air. Starlings copy their nearest neighbours, swallows react within a set distance, crows mob a falcon, pigeons follow leaders and geese hold a V. A panel compares your flock with published measurements of wild starlings.
+![Metrics panel comparing the simulated flock with measurements of wild starlings](docs/screenshots/real.png)
 
-<p align="center"><img src="docs/media/tune.gif" width="100%" alt="Choosing a preset and tuning cohesion and separation while the flock flies"></p>
+## Usage
 
-## A camera you can fly
+Open the [live version](https://abhikhasnain1.github.io/flock-plotter/), or download the repository and open `index.html` in a browser. Keep the `wiki/` folder next to `index.html` so the wiki images load.
 
-Orbit and zoom with easing, and let auto-frame keep the whole flock in shot. Follow one bird, hop to the next, or fly along behind it. Then slow time right down and hide everything but the birds.
+### Requirements
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/media/follow.gif" width="100%" alt="Following one bird, hopping to the next and flying with it"></td>
-    <td width="50%"><img src="docs/media/slowmo.gif" width="100%" alt="Slow motion with only the birds showing"></td>
-  </tr>
-  <tr>
-    <td><b>Follow one bird.</b> A faint ring marks it. Fly with it through the flock.</td>
-    <td><b>Slow it right down.</b> Playback blends between steps, so slow motion stays smooth.</td>
-  </tr>
-</table>
-
-## Send in a falcon
-
-A falcon dives into the flock, and the starlings split around it.
-
-<p align="center"><img src="docs/media/falcon.gif" width="100%" alt="A falcon diving into the flock, which splits around it"></p>
-
-## Set the scene
-
-Add hills, trees and houses, set a low sun, and look up at the flock from below.
-
-<p align="center"><img src="docs/media/scene.gif" width="100%" alt="Adding hills, trees, houses and a low sun"></p>
-
-## Ink and paper
-
-Ink birds by depth in several greys and add a few cobalt accents. Then pick a paper stock and zoom in to see the ink sit on its tooth.
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/media/ink.gif" width="100%" alt="Inking by depth with cobalt accent birds"></td>
-    <td width="50%"><img src="docs/media/paper.gif" width="100%" alt="Previewing the ink on a textured paper stock"></td>
-  </tr>
-  <tr>
-    <td><b>Ink by depth.</b> Near birds dark, far birds light.</td>
-    <td><b>Paper.</b> Preview the drawing on different stocks.</td>
-  </tr>
-</table>
-
-## Type a word
-
-The flock gathers into any word or drawing you give it.
-
-<p align="center"><img src="docs/media/word.gif" width="100%" alt="The flock spelling out the word FLOCK"></p>
-
-## Ready for the plotter
-
-Preview every pen stroke in the order it will be drawn. Lay the chosen frames out on a sheet and export them as SVG, G-code, HPGL or PNG, or save every frame straight into a folder. Chrome and Edge can send G-code straight to a USB plotter.
-
-<table>
-  <tr>
-    <td width="50%"><img src="docs/media/preview.gif" width="100%" alt="Previewing pen strokes"></td>
-    <td width="50%"><img src="docs/media/sheet.gif" width="100%" alt="Exporting a sheet of frames"></td>
-  </tr>
-  <tr>
-    <td><b>Plot preview.</b> Watch the pen draw each frame.</td>
-    <td><b>Sheets.</b> Every frame, laid out on one sheet.</td>
-  </tr>
-</table>
-
-<br>
-
-## Everything else
-
-- **Eight species.** Starling, goose, swallow, gull, falcon, crow, pigeon and lapwing, each traced from a 3D model into pen lines.
-- **Weather and roosts.** Wind drifts the flock, gusts make it uneven and thermals lift it into circles. Birds can take off from wires, a rooftop or a field, or land there at the end.
-- **Editions.** Export a numbered set of sheets: the same settings with a new seed for each, signed "n / total".
-- **Sound.** A soft wind follows the flock and the camera, sliders tick, and the pen scratches as you draw. One switch turns it off.
-- **A built-in wiki.** Every panel has a guide page with a screenshot. Open it from the Wiki button, the **?** beside any section, or F1. The same guide is in [docs/WIKI.md](docs/WIKI.md).
-
-<p align="center"><img src="docs/screenshots/overview.png" width="100%" alt="The Flock Plotter workspace"></p>
-
-## Running it
-
-Open **[abhikhasnain1.github.io/flock-plotter](https://abhikhasnain1.github.io/flock-plotter/)**, or download this repository and open `index.html`. The app is one file, and the wiki's pictures live in `wiki/` beside it. It works offline.
-
-It's built for desktop browsers. Chrome or Edge is recommended, and USB plotting needs one of them.
+- A desktop browser. Chrome or Edge is recommended.
+- USB plotting requires Chrome or Edge.
 
 ## Building
 
-The app is written as small parts in `src/`. `python3 build.py` joins them, inlines the fonts and JSZip from `vendor/`, and writes `index.html`.
+The source is split into parts in `src/`. To rebuild `index.html`:
 
-<br>
+```
+python3 build.py
+```
 
-<p align="center">Made by Abhik Hasnain.</p>
+The build script joins the parts in order and inlines the fonts and JSZip from `vendor/`.
+
+## Project structure
+
+```
+index.html      built app (single file)
+src/            source parts, joined by build.py
+vendor/         fonts and JSZip, inlined at build time
+wiki/           images for the built-in wiki
+docs/           WIKI.md, screenshots and README media
+assets/         logo
+```
+
+## References
+
+The interaction rules and comparison metrics are based on:
+
+- Ballerini, M. et al. (2008). [Interaction ruling animal collective behavior depends on topological rather than metric distance: Evidence from a field study](https://doi.org/10.1073/pnas.0711437105). *PNAS*, 105(4), 1232–1237.
+- Cavagna, A. et al. (2010). [Scale-free correlations in starling flocks](https://doi.org/10.1073/pnas.1005766107). *PNAS*, 107(26), 11865–11870.
+- Evangelista, D. J. et al. (2017). [Three-dimensional trajectories and network analyses of group behaviour within chimney swift flocks during approaches to the roost](https://doi.org/10.1098/rspb.2016.2602). *Proceedings of the Royal Society B*, 284(1849), 20162602.
+- Ling, H. et al. (2019). [Behavioural plasticity and the transition to order in jackdaw flocks](https://doi.org/10.1038/s41467-019-13281-4). *Nature Communications*, 10, 5174.
+- Nagy, M. et al. (2010). [Hierarchical group dynamics in pigeon flocks](https://doi.org/10.1038/nature08891). *Nature*, 464, 890–893.
+- Portugal, S. J. et al. (2014). [Upwash exploitation and downwash avoidance by flap phasing in ibis formation flight](https://doi.org/10.1038/nature12939). *Nature*, 505, 399–402.
+
+## Third-party
+
+- [JSZip](https://stuk.github.io/jszip/) (MIT or GPLv3)
+- Fonts: Inter, Syne and JetBrains Mono (SIL Open Font License 1.1)
+
+## Author
+
+Abhik Hasnain
