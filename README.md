@@ -82,4 +82,6 @@ The interaction rules and comparison metrics are based on:
 
 ## License
 
-[MIT](LICENSE) © Abhik Hasnain
+Copyright © 2026 Abhik Hasnain
+
+Flock Plotter is licensed under the [GNU Affero General Public License v3.0](LICENSE). You can use, study, change and share it. If you distribute a modified version, or run one for others over a network, you must release its full source code under the same license.
